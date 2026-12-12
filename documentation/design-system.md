@@ -1,94 +1,118 @@
-# Design System — Public Redesign
+# Design System — Public Site
 
-This document describes the current public design system. The original reference audit remains in `website-audit.md`; this redesign intentionally moves beyond the source visual language.
+The public site uses a light "paper" canvas with bento cells, a cobalt accent and mono micro-labels. The layout language follows the sibling academic site `jh.unr.am`; all content, routes and CMS fields are unchanged.
 
 ## Direction
 
-**Modern interactive editorial portfolio.** Dark cinematic heroes, warm paper content fields, oversized serif display type, technical mono labels, asymmetric compositions, and purposeful motion. Content and information architecture from the reference are preserved.
+- Paper canvas, thin warm-grey rules, rounded cells (`20px`), subtle elevation on hover.
+- Sans display type (Geist) with tight tracking; mono labels (IBM Plex Mono) for metadata.
+- One dark surface is reserved for the contact/CTA block and the activity cards; everything else is light.
+- Motion is additive: reveal, parallax, counters, magnetic buttons, view transitions. Everything is disabled under `prefers-reduced-motion`, and the site is fully usable without JavaScript.
 
-## Colour
+## Colour tokens
 
-### Light (paper)
-
-| Token | Value |
-|---|---|
-| `--bg` | `#f1ece1` |
-| `--bg-2` | `#e5dccc` |
-| `--bg-3` | `#d8cfbd` |
-| `--fg` | `#10120f` |
-| `--fg-soft` | `#4d5048` |
-| `--muted` | `#706c62` |
-| `--line` | `rgba(16,18,15,.13)` |
-| `--accent` | `#b65c2c` |
-| `--accent-2` | `#df9865` |
-| `--jade` | `#4f7469` |
-
-### Night (heroes, CTA, footer, selected sections)
+### Light
 
 | Token | Value |
 |---|---|
-| `--night` | `#070907` |
-| `--night-2` | `#0e110d` |
-| `--paper` | `#f4efe5` |
-| `--paper-soft` | `#cdc6b8` |
+| `--bg` | `#f7f6f2` |
+| `--bg-2` | `#efeee8` |
+| `--bg-3` | `#e6e3dc` |
+| `--cell` | `#fbfaf7` |
+| `--cell-hover` | `#fffefb` |
+| `--fg` | `#202124` |
+| `--fg-soft` | `#3f4145` |
+| `--muted` | `#777a82` |
+| `--line` | `#e6e3dc` |
+| `--line-strong` | `#d5d0c5` |
+| `--accent` | `#2455d6` |
+| `--accent-2` | `#1c41a6` |
+| `--accent-on-dark` | `#a9bcff` |
+| `--night` | `#202124` |
+| `--paper` | `#f7f6f2` |
 
-Dark-mode tokens are available for accessibility/theme preference; night sections remain fixed dark for a consistent cinematic identity.
+### Dark
+
+| Token | Value |
+|---|---|
+| `--bg` | `#0e0f12` |
+| `--bg-2` | `#16181d` |
+| `--cell` | `#14161b` |
+| `--fg` | `#e9e7e2` |
+| `--muted` | `#989ba3` |
+| `--line` | `#262a31` |
+| `--accent` | `#7d9bff` |
+| `--accent-on-dark` | `#7d9bff` |
+
+The palette is exposed in the admin under **Appearance** (accent, background, colour mode), so the site owner can retune it without a build.
 
 ## Typography
 
-- **Display:** Instrument Serif 400, normal and italic. Used for hero, section titles, project titles, years, stats, footer name.
-- **Body/UI:** Inter 100–900.
-- **Metadata:** system monospace, uppercase, 0.56–0.7rem, letter-spacing 0.08–0.14em.
-- Hero: `clamp(3.2rem, 7.8vw, 8.2rem)` / 1.06 line-height / -0.055em.
-- Page hero: `clamp(3rem, 7.4vw, 8rem)` / 1.02 / -0.05em.
-- Section title: `clamp(2.6rem, 5.5vw, 6rem)` / 1.0 / -0.045em.
-- Body: 0.92–1.05rem / 1.6–1.8.
-- `text-wrap: balance` on headings, `pretty` on paragraphs, tabular numerals for years/stats.
+- **Display and UI:** Geist (variable, self-hosted in `public/fonts/geist`).
+- **Labels and metadata:** IBM Plex Mono 400/500 (self-hosted in `public/fonts/ibm-plex-mono`).
+- Display sizes: hero `clamp(2.5rem, 5.4vw, 4.2rem)`, page title `clamp(2.4rem, 5vw, 3.9rem)`, section title `clamp(1.6rem, 2.6vw, 2.15rem)`.
+- `.eyebrow` is a mono uppercase label; italic emphasis in CMS headings renders upright and inherits the text colour.
 
 ## Layout
 
-- Container: max 1480px, gutter `clamp(1.25rem, 4vw, 4.5rem)`.
-- 12-column grids for heroes, projects, and splits.
-- Section rhythm: `clamp(5rem, 9vw, 9rem)`.
-- Asymmetry: 1.2/0.8 hero split, 5/7 about split, alternating 6/6 project compositions.
-- Sections alternate paper, paper-2, night, and night-2 surfaces.
-- Sharp corners: 2px buttons, 1px borders, no generic rounded cards.
+- Shell width `82rem` with `clamp(1.25rem, 3vw, 2rem)` gutters (same measure as the reference site).
+- Sections are separated by whitespace only (`clamp(2.5rem, 4vw, 3.25rem)` block padding); full-bleed background bands are gone, so contrast comes from cells.
+- Section headers: mono label (`01 / Research`) above the title on the left, description and inline link on the right, baseline-aligned.
+- Hero: 12-column grid, text cell spans 7, portrait spans 5, meta row split into two columns.
+- Research cards: 5 / 4 / 3 column spans for the first row, 4 / 4 / 4 afterwards.
+- Project cards: 6 / 3 / 3 span pattern; media grows to fill each card so bento rows align.
+- Footer: three columns (identity, sections, profiles) with the name as a normal lockup, not a display headline.
+
+## Theme
+
+- Light and dark tokens are both defined in `site.css`; the admin **Appearance** setting chooses the default (auto / light / dark).
+- The navbar (desktop and mobile) has a sun/moon **theme toggle** that writes `localStorage.theme`, applied before first paint by an inline script in `partials/site-head.blade.php`.
+- The toggle swaps `.theme-dark` / `.theme-light` on `<html>` and sets `data-theme` for the icon state.
 
 ## Components
 
-- Header: transparent over dark heroes; becomes glass-paper on scroll via JS; mono uppercase nav with underline indicator.
-- Mobile menu: full-screen night overlay via `:target`; oversized serif links with numeric indexes.
-- Hero: staggered line reveal, layered portrait collage, orbital background ring, editorial meta rail, scroll cue.
-- Research index: numbered editorial rows with hover image preview on fine pointers.
-- Projects: alternating large image/text compositions with clip-path reveals and parallax.
-- Stats: oversized display numerals with animated counters.
-- About: sticky portrait frame, prose, oversized quote.
-- Timeline: large accent years, editorial rows.
-- Publications: year/title/metadata rows with hover accent.
-- Teaching: oversized group headings + native `<details>` course accordions.
-- Activities: full-bleed split panels with photographic overlays.
-- Gallery: 12-column editorial mosaic with varied spans and native `<dialog>` lightbox.
-- CTA/footer: night surfaces, huge serif type, email link, footer grid.
+| Component | Notes |
+|---|---|
+| `navbar` | Floating pill with translucent paper background; active item is a cobalt tint pill. |
+| `hero` | Two bento cells: name/lede/actions cell and portrait cell, plus a scroll rule. |
+| `affiliations` | Optional logo strip rendered only when `assets/images/logos/affiliations-strip.{png,webp,jpg}` exists. |
+| `profile-rail` | Horizontal rail of academic profile links. |
+| `section-head` | Index label, title and right-aligned description, separated by a hairline. |
+| `research-list` | Three-column bento cards with hover lift and image preview on fine pointers. |
+| `project-list` | Two-column cards with rounded media and tag chips. |
+| `timeline` | Vertical rail with dots, mono years and sans titles. |
+| `pub-row` | Year / title / tags row list. |
+| `activity-panel` | Dark image card with scrim so copy remains readable. |
+| `cta` | Dark rounded block inset in the paper canvas. |
+| `footer` | Light footer with a serif-free name lockup and four link columns. |
+
+## Illustrations
+
+All bundled SVG illustrations (`public/assets/images/research`, `activities`, `gallery`) share one palette so they work on both themes:
+
+- transparent background (no paper-coloured box),
+- line work `#7c8698`, secondary `#a7aebc`, accent `#4f6ef7`,
+- consistent 800×500 viewBox and 1.2–1.8 stroke weight.
+
+Cards give them a tinted media panel (`--bg-2` with a 4–10% accent wash and a hairline border), so the same file reads correctly in light and dark mode without needing a separate dark asset.
 
 ## Motion
 
-- GSAP + ScrollTrigger, bundled through Vite. Public only; admin does not load the motion bundle.
-- Hero: staggered line reveal, clip-path image reveal, floating image scale.
-- Scroll: `data-reveal` and `data-reveal-group` entrances (once only).
-- Parallax: `data-parallax` images on desktop only (≥900px), scrub-based.
-- Counters: `data-count` with ScrollTrigger.
-- Magnetic: `data-magnetic` buttons on fine pointers.
-- Research preview: cursor-following image preview on fine pointers.
-- Page transitions: CSS View Transitions API with root fade fallback.
-- All motion disabled under `prefers-reduced-motion`; no scroll hijacking, no scroll locking, `scroll-behavior: smooth` falls back to auto.
-- No-JS: content is visible, navigation works, `<details>` accordions work.
+Handled by `resources/js/site.js` (GSAP + ScrollTrigger):
+
+- hero stagger and clip-path reveal,
+- section reveals and grouped stagger,
+- image parallax inside media frames,
+- counters for the indicator band,
+- magnetic primary buttons,
+- research hover preview,
+- native `<dialog>` gallery lightbox,
+- View Transitions between pages.
+
+All of it is skipped when `prefers-reduced-motion: reduce`, and `.motion` is only added when JavaScript runs.
 
 ## Accessibility
 
-- Skip link, semantic landmarks, one `h1` per page.
-- `aria-current` on active navigation.
-- Visible `:focus-visible` rings.
-- Image dimensions on all images, meaningful alt text, decorative icons `aria-hidden`.
-- Native `<details>` navigation and course accordions.
-- `theme-color`, `color-scheme`, readable contrast, reduced-motion support.
-- Admin dialogs use `role="dialog"`, `aria-modal`, labelled headings, Escape-to-close, sticky table headers, and loading states.
+- Skip link, `aria-current`, visible `focus-visible` rings, dialog semantics, keyboard-operable `<details>` dropdowns.
+- Dark surfaces use `--accent-on-dark` for links so contrast holds on charcoal.
+- Images carry intrinsic `width`/`height`; decorative marks are `alt=""`.

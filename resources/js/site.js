@@ -203,12 +203,68 @@ function initLightbox() {
     });
 }
 
+
+function currentTheme() {
+    const root = document.documentElement;
+
+    if (root.classList.contains('theme-dark')) {
+        return 'dark';
+    }
+
+    if (root.classList.contains('theme-light')) {
+        return 'light';
+    }
+
+    return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+}
+
+function initThemeToggle() {
+    const buttons = document.querySelectorAll('[data-theme-toggle]');
+
+    if (!buttons.length) {
+        return;
+    }
+
+    const sync = () => {
+        const theme = currentTheme();
+
+        document.documentElement.dataset.theme = theme;
+
+        buttons.forEach((button) => {
+            button.setAttribute('aria-pressed', theme === 'dark' ? 'true' : 'false');
+            button.setAttribute('aria-label', theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme');
+            button.setAttribute('title', theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme');
+        });
+    };
+
+    buttons.forEach((button) => {
+        button.addEventListener('click', () => {
+            const next = currentTheme() === 'dark' ? 'light' : 'dark';
+            const root = document.documentElement;
+
+            root.classList.remove('theme-dark', 'theme-light');
+            root.classList.add(next === 'dark' ? 'theme-dark' : 'theme-light');
+
+            try {
+                localStorage.setItem('theme', next);
+            } catch (error) {
+                /* Storage unavailable — the choice only lasts this page view. */
+            }
+
+            sync();
+        });
+    });
+
+    sync();
+}
+
 function init() {
     if (!document.body.classList.contains('site')) {
         return;
     }
 
     initHeader();
+    initThemeToggle();
 
     if (!prefersReducedMotion) {
         document.documentElement.classList.add('motion');

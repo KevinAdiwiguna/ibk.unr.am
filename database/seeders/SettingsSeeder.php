@@ -25,12 +25,12 @@ class SettingsSeeder extends Seeder
             ['seo', 'string', 'robots', 'index, follow'],
             ['seo', 'media', 'og_image_id', (string) ReferenceMedia::og()?->id],
 
-            ['appearance', 'string', 'accent_light', '#a94f22'],
+            ['appearance', 'string', 'accent_light', '#2455d6'],
             ['appearance', 'string', 'accent_dark', '#df9865'],
-            ['appearance', 'string', 'background_light', '#f1ece1'],
+            ['appearance', 'string', 'background_light', '#f7f6f2'],
             ['appearance', 'string', 'background_dark', '#0b0d0b'],
             ['appearance', 'string', 'theme_mode', 'auto'],
-            ['appearance', 'string', 'display_font', 'serif'],
+            ['appearance', 'string', 'display_font', 'sans'],
 
             ['stats', 'string', 'gs_h_index', '10'],
             ['stats', 'string', 'scopus_h_index', '5'],

@@ -80,13 +80,40 @@ already bootstrapped:
 - the storage symlink is replaced by a real folder,
 - keys, database contents and the compiled assets are already in place.
 
+## Affiliations logo strip
+
+The home page renders an affiliations strip when this file exists in the public assets:
+
+```
+public_html/assets/images/logos/affiliations-strip.webp   (preferred)
+public_html/assets/images/logos/affiliations-strip.png
+public_html/assets/images/logos/affiliations-strip.jpg
+```
+
+Both the served document root and the application's `public/` directory are checked, so it can be uploaded either way (on cPanel: `public_html/assets/images/logos/`).
+
 ## Updating the site later
 
-Replace only the changed files and re-upload:
+Use `update-ui.zip`, which contains only the application code and public assets
+(`ibk-app/app`, `ibk-app/config`, `ibk-app/resources`, `ibk-app/routes`, `public_html/build`,
+`public_html/assets`, `public_html/fonts`). Extract it at `/home/USER`; it never touches
+`.env`, `database/database.sqlite`, or `public_html/storage`.
 
-- `ibk-app/app`, `ibk-app/config`, `ibk-app/resources/views`, `ibk-app/routes`
-- `ibk-app/public` → copy over `public_html` **except** the `storage` folder
-- never overwrite `.env`, `database/database.sqlite`, or `public_html/storage`
+Because the update archive is merged, the step is the same as the first install: upload to
+`/home/USER` and extract there.
+
+After extracting an update that changes the palette, open
+`https://ibk.unr.am/__palette.php` once (it writes the new cobalt palette into the
+settings table and clears the settings cache), then delete that file. The same values can be
+set by hand under **Admin → Appearance**:
+
+| Field | Value |
+| --- | --- |
+| Accent — light | `#2455d6` |
+| Accent — dark | `#7d9bff` |
+| Background — light | `#f7f6f2` |
+| Background — dark | `#0e0f12` |
+| Display typeface | Sans |
 
 ## Backups
 

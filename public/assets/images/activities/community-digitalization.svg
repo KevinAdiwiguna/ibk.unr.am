@@ -1,75 +1,40 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img">
-  <title>Abstract illustration of community business digitalisation</title>
-  
-  <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#f5f0e7"/>
-      <stop offset="0.52" stop-color="#eee8dc"/>
-      <stop offset="1" stop-color="#e7dfd2"/>
-    </linearGradient>
-    <radialGradient id="amberGlow" cx="50%" cy="50%" r="50%">
-      <stop offset="0" stop-color="#c4794d" stop-opacity="0.32"/>
-      <stop offset="1" stop-color="#c4794d" stop-opacity="0"/>
-    </radialGradient>
-    <radialGradient id="jadeGlow" cx="50%" cy="50%" r="50%">
-      <stop offset="0" stop-color="#5d887c" stop-opacity="0.24"/>
-      <stop offset="1" stop-color="#5d887c" stop-opacity="0"/>
-    </radialGradient>
-    <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#fffdf8" stop-opacity="0.74"/>
-      <stop offset="1" stop-color="#fffdf8" stop-opacity="0.32"/>
-    </linearGradient>
-    <linearGradient id="amberLine" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0" stop-color="#a6532d" stop-opacity="0"/>
-      <stop offset="0.2" stop-color="#a6532d"/>
-      <stop offset="1" stop-color="#a6532d" stop-opacity="0.15"/>
-    </linearGradient>
-    <linearGradient id="jadeArea" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#4f756a" stop-opacity="0.22"/>
-      <stop offset="1" stop-color="#4f756a" stop-opacity="0"/>
-    </linearGradient>
-    <filter id="panelShadow" x="-30%" y="-30%" width="160%" height="160%">
-      <feDropShadow dx="0" dy="18" stdDeviation="22" flood-color="#4c4336" flood-opacity="0.16"/>
-    </filter>
-    <filter id="softShadow" x="-40%" y="-40%" width="180%" height="180%">
-      <feDropShadow dx="0" dy="10" stdDeviation="14" flood-color="#4c4336" flood-opacity="0.14"/>
-    </filter>
-    <pattern id="grid" width="34" height="34" patternUnits="userSpaceOnUse">
-      <path d="M34 0H0V34" fill="none" stroke="#8d8475" stroke-width="0.55" opacity="0.16"/>
-    </pattern>
-  </defs>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" role="img" fill="none">
+  <title>Community business digitalisation</title>
 
-  <rect width="800" height="600" fill="url(#bg)"/>
-  <rect width="800" height="600" fill="url(#grid)"/>
-  <circle cx="640" cy="128" r="190" fill="url(#amberGlow)"/>
-  <circle cx="150" cy="492" r="180" fill="url(#jadeGlow)"/>
-  <rect x="104" y="64" width="592" height="472" rx="32" fill="#fffdf8" fill-opacity="0.2" stroke="#fffdf8" stroke-opacity="0.42"/>
-  <rect x="88" y="80" width="624" height="440" rx="30" fill="url(#glass)" stroke="#fffdf8" stroke-opacity="0.76" filter="url(#panelShadow)"/>
-  <path d="M116 106h84" stroke="#a6532d" stroke-width="2" stroke-linecap="round" opacity="0.8"/>
-  <circle cx="668" cy="106" r="4" fill="#4f756a"/>
-  <circle cx="682" cy="106" r="2.5" fill="#4f756a" opacity="0.5"/>
-  <g>
-        <path d="M176 430h448" stroke="#34322c" stroke-width="1" opacity="0.24"/>
-        <path d="M218 300h188v130H218z" fill="#fffdf8" fill-opacity="0.36" stroke="#34322c" stroke-width="1.3"/>
-        <path d="M202 300l24-52h172l24 52c-14 18-36 22-52 6-14 18-38 20-52 4-14 18-38 18-52 0-14 18-38 14-52-10Z" fill="#a6532d" fill-opacity="0.32" stroke="#a6532d" stroke-width="1"/>
-        <rect x="250" y="338" width="124" height="76" rx="8" fill="#a6532d" fill-opacity="0.06" stroke="#b7ae9f" stroke-width="1"/>
-        <path d="M262 400l28-30 24 20 18-18 30 28" fill="none" stroke="#a6532d" stroke-width="1.8" stroke-linejoin="round"/>
-        <rect x="452" y="216" width="112" height="214" rx="22" fill="#fffdf8" fill-opacity="0.48" stroke="#34322c" stroke-width="1.3"/>
-        <rect x="466" y="238" width="84" height="150" rx="9" fill="#f8f3e9" stroke="#b7ae9f" stroke-width="0.8"/>
-        <g fill="#a6532d">
-          <rect x="478" y="254" width="56" height="9" rx="4.5" opacity="0.65"/>
-          <rect x="478" y="276" width="38" height="6" rx="3" opacity="0.35"/>
-          <rect x="478" y="292" width="52" height="6" rx="3" opacity="0.2"/>
-        </g>
-        <rect x="478" y="316" width="56" height="42" rx="7" fill="#a6532d" fill-opacity="0.1"/>
-        <path d="M488 346l14-16 12 10 18-22" fill="none" stroke="#a6532d" stroke-width="1.6" stroke-linecap="round"/>
-        <g fill="none" stroke="#4f756a" stroke-width="1.2" opacity="0.5">
-          <path d="M578 260a44 44 0 0 1 0 64M596 242a70 70 0 0 1 0 100"/>
-        </g>
-        <circle cx="568" cy="292" r="5" fill="#4f756a"/>
-        <g fill="#4f756a">
-          <circle cx="222" cy="458" r="2.5"/><circle cx="242" cy="458" r="2.5"/><circle cx="262" cy="458" r="2.5"/>
-        </g>
-        </g>
-  <rect x="88" y="80" width="624" height="440" rx="30" fill="none" stroke="#ffffff" stroke-opacity="0.4"/>
+  <g stroke="#7c8698" stroke-width="1.6">
+    <path d="M150 214h190v176H150z"/>
+    <path d="M132 214l24-48h178l24 48"/>
+    <path d="M156 166v-24h178v24"/>
+  </g>
+
+  <g stroke="#a7aebc" stroke-width="1.2" opacity=".8">
+    <path d="M150 250h190M150 286h190M150 322h190M150 358h190"/>
+    <path d="M198 214v48M246 214v48M294 214v48"/>
+    <path d="M156 214v-24M198 214v-24M246 214v-24M294 214v-24M336 214v-24"/>
+  </g>
+
+  <rect x="184" y="256" width="122" height="88" rx="6" stroke="#4f6ef7" stroke-width="1.6" fill="#4f6ef7" fill-opacity=".1"/>
+  <path d="M206 318l26-22 22 12 30-34" stroke="#4f6ef7" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="284" cy="274" r="4" fill="#4f6ef7"/>
+
+  <g stroke="#7c8698" stroke-width="1.6">
+    <rect x="520" y="120" width="132" height="230" rx="18"/>
+    <rect x="536" y="152" width="100" height="166" rx="6"/>
+    <path d="M566 138h40" stroke-linecap="round"/>
+  </g>
+
+  <g stroke="#4f6ef7" stroke-width="1.4" opacity=".85">
+    <path d="M556 274h20M556 250h40M556 226h28"/>
+  </g>
+  <circle cx="586" cy="196" r="9" stroke="#4f6ef7" stroke-width="1.4" fill="#4f6ef7" fill-opacity=".15"/>
+  <path d="M582 196l3 3 6-7" stroke="#4f6ef7" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <g stroke="#4f6ef7" stroke-width="1.4" opacity=".6" stroke-linecap="round">
+    <path d="M360 214a58 58 0 0 1 0 76M384 196a86 86 0 0 1 0 112"/>
+  </g>
+  <circle cx="344" cy="252" r="3.4" fill="#4f6ef7"/>
+
+  <g stroke="#a7aebc" stroke-width="1.1" opacity=".8">
+    <path d="M132 430h536"/>
+  </g>
 </svg>

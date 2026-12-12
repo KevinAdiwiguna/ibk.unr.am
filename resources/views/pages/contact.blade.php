@@ -17,7 +17,7 @@
 
         <x-slot:aside>
             <div style="padding:clamp(1.4rem,3vw,2.5rem);border:1px solid rgba(244,239,229,.18);background:var(--night-2)">
-                <p class="eyebrow" style="color:var(--accent-2)">Direct contact</p>
+                <p class="eyebrow" style="color:var(--accent-on-dark)">Direct contact</p>
                 @if ($profile->email)
                     <a href="mailto:{{ $profile->email }}" style="display:block;margin-top:1rem;font-family:var(--font-display);font-size:clamp(1.5rem,3vw,2.6rem);line-height:1;color:var(--paper)">{{ $profile->email }}</a>
                 @endif
@@ -104,7 +104,7 @@
         <div class="frame">
             <div class="activity-panel" style="min-height:18rem;background:var(--night)">
                 <div>
-                    <p class="eyebrow" style="color:var(--accent-2)">Location</p>
+                    <p class="eyebrow" style="color:var(--accent-on-dark)">Location</p>
                     <h2 class="section-title" style="color:var(--paper);margin-top:.7rem">Mataram, Lombok</h2>
                     <p style="color:var(--paper-soft);margin-top:.6rem">West Nusa Tenggara, Indonesia</p>
                 </div>

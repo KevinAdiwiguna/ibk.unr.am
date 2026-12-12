@@ -23,12 +23,11 @@
     <section class="section">
         <div class="frame">
             <div class="section-head">
-                <div class="section-index">01</div>
-                <div>
-                    <p class="eyebrow" style="margin-bottom:.9rem">At a glance</p>
+                <div class="section-head__main">
+                    <p class="label-mono">01 / At a glance</p>
                     <h2 class="section-title">A researcher at the meeting point of systems and <em>society.</em></h2>
                 </div>
-                <div>
+                <div class="section-head__side">
                     <p class="section-copy">{{ $profile->short_bio }}</p>
                 </div>
             </div>
@@ -147,13 +146,13 @@
 
             <div class="split">
                 <div data-reveal>
-                    <p class="eyebrow" style="color:var(--accent-2)">Professional memberships</p>
+                    <p class="eyebrow">Professional memberships</p>
                     <div class="timeline" style="margin-top:1.2rem">
                         @foreach ($memberships as $membership)
-                            <article class="timeline-row" style="grid-template-columns:6rem 1fr;border-color:rgba(244,239,229,.16)">
+                            <article class="timeline-row" style="grid-template-columns:6rem 1fr">
                                 <div class="timeline-year" style="font-size:1.1rem">{{ $membership->since }}</div>
                                 <div class="timeline-body">
-                                    <h3 style="color:var(--paper)">{{ $membership->name }}</h3>
+                                    <h3>{{ $membership->name }}</h3>
                                     <p>{{ $membership->description ?? $membership->role }}</p>
                                 </div>
                             </article>
@@ -162,13 +161,13 @@
                 </div>
 
                 <div data-reveal>
-                    <p class="eyebrow" style="color:var(--accent-2)">Awards &amp; recognition</p>
+                    <p class="eyebrow">Awards &amp; recognition</p>
                     <div class="timeline" style="margin-top:1.2rem">
                         @foreach ($awards as $award)
-                            <article class="timeline-row" style="grid-template-columns:6rem 1fr;border-color:rgba(244,239,229,.16)">
+                            <article class="timeline-row" style="grid-template-columns:6rem 1fr">
                                 <div class="timeline-year" style="font-size:1.1rem">{{ $award->year }}</div>
                                 <div class="timeline-body">
-                                    <h3 style="color:var(--paper)">{{ $award->title }}</h3>
+                                    <h3>{{ $award->title }}</h3>
                                     @if ($award->issuer)
                                         <p>{{ $award->issuer }}</p>
                                     @endif

@@ -34,9 +34,9 @@ class Appearance extends Component
                 'light' => 'Always light',
                 'dark' => 'Always dark',
             ], 'rules' => 'required|in:auto,light,dark'],
-            'appearance.accent_light' => ['label' => 'Accent — light mode', 'type' => 'color', 'group' => 'appearance', 'default' => '#a94f22', 'rules' => 'required|string|max:20'],
+            'appearance.accent_light' => ['label' => 'Accent — light mode', 'type' => 'color', 'group' => 'appearance', 'default' => '#2455d6', 'rules' => 'required|string|max:20'],
             'appearance.accent_dark' => ['label' => 'Accent — dark mode', 'type' => 'color', 'group' => 'appearance', 'default' => '#df9865', 'rules' => 'required|string|max:20'],
-            'appearance.background_light' => ['label' => 'Background — light mode', 'type' => 'color', 'group' => 'appearance', 'default' => '#f1ece1', 'rules' => 'required|string|max:20'],
+            'appearance.background_light' => ['label' => 'Background — light mode', 'type' => 'color', 'group' => 'appearance', 'default' => '#f7f6f2', 'rules' => 'required|string|max:20'],
             'appearance.background_dark' => ['label' => 'Background — dark mode', 'type' => 'color', 'group' => 'appearance', 'default' => '#0b0d0b', 'rules' => 'required|string|max:20'],
             'appearance.display_font' => ['label' => 'Display typeface', 'type' => 'select', 'group' => 'appearance', 'optional' => false, 'options' => [
                 'serif' => 'Instrument Serif (editorial)',

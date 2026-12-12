@@ -46,12 +46,11 @@
     <section class="section">
         <div class="frame">
             <div class="section-head">
-                <div class="section-index">01</div>
-                <div>
-                    <p class="eyebrow" style="margin-bottom:.9rem">{{ $approach?->eyebrow }}</p>
+                <div class="section-head__main">
+                    <p class="label-mono">01 / {{ $approach?->eyebrow }}</p>
                     <h2 class="section-title">{!! \App\Support\Text::heading($approach?->heading) !!}</h2>
                 </div>
-                <div>
+                <div class="section-head__side">
                     <div class="prose-block">
                         @foreach (\App\Support\Text::paragraphs($approach?->body) as $paragraph)
                             <p>{{ $paragraph }}</p>
@@ -139,18 +138,18 @@
                 :description="$ipSection?->body"
             />
 
-            <div class="pub-list" style="border-color:rgba(244,239,229,.16)" data-reveal-group>
+            <div class="pub-list" data-reveal-group>
                 @foreach ($intellectualProperties as $record)
-                    <article class="pub-row" style="border-color:rgba(244,239,229,.16)">
+                    <article class="pub-row">
                         <div class="pub-year">{{ $record->year }}</div>
                         <div>
-                            <h3 class="pub-title" style="color:var(--paper)">{{ $record->title }}</h3>
+                            <h3 class="pub-title">{{ $record->title }}</h3>
                             <p class="pub-meta">Intellectual property record</p>
                         </div>
                         <div class="pub-tags">
-                            <span class="tag" style="border-color:rgba(244,239,229,.22);color:var(--paper-soft)">{{ ucfirst($record->status) }}</span>
+                            <span class="tag">{{ ucfirst($record->status) }}</span>
                             @if ($record->reference)
-                                <span class="tag" style="border-color:rgba(244,239,229,.22);color:var(--paper-soft)">{{ $record->reference }}</span>
+                                <span class="tag">{{ $record->reference }}</span>
                             @endif
                         </div>
                     </article>

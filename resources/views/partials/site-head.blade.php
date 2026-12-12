@@ -46,9 +46,24 @@
 <meta name="twitter:description" content="{{ $description }}">
 <meta name="twitter:image" content="{{ $ogImage }}">
 
-<link rel="preload" as="font" type="font/woff2" href="{{ asset('fonts/inter/latin.woff2') }}" crossorigin>
-<link rel="preload" as="font" type="font/woff2" href="{{ asset('fonts/instrument-serif/latin.woff2') }}" crossorigin>
-<link rel="preload" as="font" type="font/woff2" href="{{ asset('fonts/instrument-serif/italic-latin.woff2') }}" crossorigin>
+<script>
+    (() => {
+        try {
+            const stored = localStorage.getItem('theme');
+
+            if (stored === 'dark' || stored === 'light') {
+                document.documentElement.classList.remove('theme-dark', 'theme-light');
+                document.documentElement.classList.add(stored === 'dark' ? 'theme-dark' : 'theme-light');
+                document.documentElement.dataset.theme = stored;
+            }
+        } catch (error) {
+            /* Storage unavailable — keep the server-rendered theme. */
+        }
+    })();
+</script>
+
+<link rel="preload" as="font" type="font/woff2" href="{{ asset('fonts/geist/latin.woff2') }}" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="{{ asset('fonts/ibm-plex-mono/latin-400.woff2') }}" crossorigin>
 
 @vite(['resources/css/app.css', 'resources/js/app.js'])
 
@@ -58,29 +73,24 @@
     </style>
 </noscript>
 
-@if ($mode !== 'auto')
-    <style>
-        html {
-            --accent: {{ $mode === 'dark' ? $appearance['accent_dark'] : $appearance['accent_light'] }};
-            --bg: {{ $mode === 'dark' ? $appearance['background_dark'] : $appearance['background_light'] }};
-            --font-display: {!! ($appearance['display_font'] ?? 'serif') === 'sans' ? 'var(--font-sans)' : "'Instrument Serif', 'Iowan Old Style', 'Times New Roman', serif" !!};
+<style>
+    :root {
+        --accent: {{ $appearance['accent_light'] }};
+        --bg: {{ $appearance['background_light'] }};
+    }
+
+    .theme-dark {
+        --accent: {{ $appearance['accent_dark'] }};
+        --bg: {{ $appearance['background_dark'] }};
+    }
+
+    @media (prefers-color-scheme: dark) {
+        :root:not(.theme-light) {
+            --accent: {{ $appearance['accent_dark'] }};
+            --bg: {{ $appearance['background_dark'] }};
         }
-    </style>
-@else
-    <style>
-        :root {
-            --accent: {{ $appearance['accent_light'] }};
-            --bg: {{ $appearance['background_light'] }};
-            --font-display: {!! ($appearance['display_font'] ?? 'serif') === 'sans' ? 'var(--font-sans)' : "'Instrument Serif', 'Iowan Old Style', 'Times New Roman', serif" !!};
-        }
-        @media (prefers-color-scheme: dark) {
-            :root:not(.theme-light) {
-                --accent: {{ $appearance['accent_dark'] }};
-                --bg: {{ $appearance['background_dark'] }};
-            }
-        }
-    </style>
-@endif
+    }
+</style>
 
 <script type="application/ld+json">
 {!! json_encode([

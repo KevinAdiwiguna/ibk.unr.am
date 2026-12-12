@@ -15,7 +15,7 @@
 
         <x-slot:aside>
             <div style="padding:clamp(1.4rem,3vw,2.5rem);border:1px solid rgba(244,239,229,.18);background:var(--night-2)">
-                <p class="eyebrow" style="color:var(--accent-2)">Teaching portfolio</p>
+                <p class="eyebrow" style="color:var(--accent-on-dark)">Teaching portfolio</p>
                 <div style="display:flex;gap:2rem;margin-top:1.4rem;flex-wrap:wrap">
                     <div><div class="stat-value" style="color:var(--paper);font-size:clamp(2.6rem,5vw,4.5rem)">{{ $groups->count() }}</div><div class="stat-label" style="color:var(--paper-soft)">Groups</div></div>
                     <div><div class="stat-value" style="color:var(--paper);font-size:clamp(2.6rem,5vw,4.5rem)">{{ $courseCount }}</div><div class="stat-label" style="color:var(--paper-soft)">Courses</div></div>
@@ -28,12 +28,11 @@
     <section class="section section--tight">
         <div class="frame">
             <div class="section-head">
-                <div class="section-index">01</div>
-                <div>
-                    <p class="eyebrow" style="margin-bottom:.9rem">{{ $approach?->eyebrow }}</p>
+                <div class="section-head__main">
+                    <p class="label-mono">01 / {{ $approach?->eyebrow }}</p>
                     <h2 class="section-title">{!! \App\Support\Text::heading($approach?->heading) !!}</h2>
                 </div>
-                <div>
+                <div class="section-head__side">
                     <div class="prose-block">
                         @foreach (\App\Support\Text::paragraphs($approach?->body) as $paragraph)
                             <p>{{ $paragraph }}</p>

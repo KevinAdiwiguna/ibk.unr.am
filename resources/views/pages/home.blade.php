@@ -71,9 +71,11 @@
         </div>
     </section>
 
+    <x-site.affiliations />
+
     <div class="profile-rail">
         <div class="frame">
-            <span class="mono" style="color:var(--accent-2);flex:none">Profiles</span>
+            <span class="mono" style="color:var(--muted);flex:none">Profiles</span>
             @foreach ($socialLinks as $social)
                 <a class="profile-pill" href="{{ $social->url }}" target="_blank" rel="me noopener noreferrer">
                     @if ($social->icon)
@@ -270,9 +272,9 @@
 
             <div class="focus-grid" data-reveal-group>
                 @foreach ($teachingGroups as $group)
-                    <a class="focus-card" href="{{ route('teaching') }}#{{ $group->slug }}" style="background:var(--night-2);border-color:rgba(244,239,229,.16)">
-                        <h3 style="color:var(--paper)">{{ $group->name }}</h3>
-                        <p style="color:var(--paper-soft)">{{ $group->description }}</p>
+                    <a class="focus-card" href="{{ route('teaching') }}#{{ $group->slug }}">
+                        <h3>{{ $group->name }}</h3>
+                        <p>{{ $group->description }}</p>
                         <span class="link-arrow" style="margin-top:1rem">{{ $group->courses->count() }} courses <x-site.icon name="arrow-up-right" :size="13" /></span>
                     </a>
                 @endforeach
@@ -296,7 +298,7 @@
                             <img src="{{ $communityLead->thumbnail->url }}" alt="" width="{{ $communityLead->thumbnail->width ?? 800 }}" height="{{ $communityLead->thumbnail->height ?? 600 }}" decoding="async">
                         @endif
                         <div>
-                            <span class="mono" style="color:var(--accent-2)">Community · {{ $communityLead->year_label }}</span>
+                            <span class="mono" style="color:var(--accent-on-dark)">Community · {{ $communityLead->year_label }}</span>
                             <h3 style="margin-top:.7rem">{{ $communityLead->title }}</h3>
                             <p>{{ $communityLead->summary }}</p>
                         </div>
@@ -308,7 +310,7 @@
                     <a class="activity-panel" href="{{ route('international') }}">
                         <img src="{{ asset('assets/images/activities/international.svg') }}" alt="" width="800" height="600" decoding="async">
                         <div>
-                            <span class="mono" style="color:var(--accent-2)">International · {{ $internationalLead->year_label }}</span>
+                            <span class="mono" style="color:var(--accent-on-dark)">International · {{ $internationalLead->year_label }}</span>
                             <h3 style="margin-top:.7rem">{{ $internationalLead->title }}</h3>
                             <p>{{ $internationalLead->description }}</p>
                         </div>

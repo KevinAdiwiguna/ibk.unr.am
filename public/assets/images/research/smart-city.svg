@@ -1,77 +1,62 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img">
-  <title>Abstract illustration of a connected smart city</title>
-  
-  <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#f5f0e7"/>
-      <stop offset="0.52" stop-color="#eee8dc"/>
-      <stop offset="1" stop-color="#e7dfd2"/>
-    </linearGradient>
-    <radialGradient id="amberGlow" cx="50%" cy="50%" r="50%">
-      <stop offset="0" stop-color="#c4794d" stop-opacity="0.32"/>
-      <stop offset="1" stop-color="#c4794d" stop-opacity="0"/>
-    </radialGradient>
-    <radialGradient id="jadeGlow" cx="50%" cy="50%" r="50%">
-      <stop offset="0" stop-color="#5d887c" stop-opacity="0.24"/>
-      <stop offset="1" stop-color="#5d887c" stop-opacity="0"/>
-    </radialGradient>
-    <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#fffdf8" stop-opacity="0.74"/>
-      <stop offset="1" stop-color="#fffdf8" stop-opacity="0.32"/>
-    </linearGradient>
-    <linearGradient id="amberLine" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0" stop-color="#a6532d" stop-opacity="0"/>
-      <stop offset="0.2" stop-color="#a6532d"/>
-      <stop offset="1" stop-color="#a6532d" stop-opacity="0.15"/>
-    </linearGradient>
-    <linearGradient id="jadeArea" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#4f756a" stop-opacity="0.22"/>
-      <stop offset="1" stop-color="#4f756a" stop-opacity="0"/>
-    </linearGradient>
-    <filter id="panelShadow" x="-30%" y="-30%" width="160%" height="160%">
-      <feDropShadow dx="0" dy="18" stdDeviation="22" flood-color="#4c4336" flood-opacity="0.16"/>
-    </filter>
-    <filter id="softShadow" x="-40%" y="-40%" width="180%" height="180%">
-      <feDropShadow dx="0" dy="10" stdDeviation="14" flood-color="#4c4336" flood-opacity="0.14"/>
-    </filter>
-    <pattern id="grid" width="34" height="34" patternUnits="userSpaceOnUse">
-      <path d="M34 0H0V34" fill="none" stroke="#8d8475" stroke-width="0.55" opacity="0.16"/>
-    </pattern>
-  </defs>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" role="img" fill="none">
+  <title>Smart city and digital convergence</title>
 
-  <rect width="800" height="600" fill="url(#bg)"/>
-  <rect width="800" height="600" fill="url(#grid)"/>
-  <circle cx="640" cy="128" r="190" fill="url(#jadeGlow)"/>
-  <circle cx="150" cy="492" r="180" fill="url(#amberGlow)"/>
-  <rect x="104" y="64" width="592" height="472" rx="32" fill="#fffdf8" fill-opacity="0.2" stroke="#fffdf8" stroke-opacity="0.42"/>
-  <rect x="88" y="80" width="624" height="440" rx="30" fill="url(#glass)" stroke="#fffdf8" stroke-opacity="0.76" filter="url(#panelShadow)"/>
-  <path d="M116 106h84" stroke="#a6532d" stroke-width="2" stroke-linecap="round" opacity="0.8"/>
-  <circle cx="668" cy="106" r="4" fill="#4f756a"/>
-  <circle cx="682" cy="106" r="2.5" fill="#4f756a" opacity="0.5"/>
-  <g>
-        <circle cx="636" cy="154" r="46" fill="#a6532d" fill-opacity="0.16"/>
-        <circle cx="636" cy="154" r="26" fill="#a6532d" fill-opacity="0.52"/>
-        <g fill="#fffdf8" fill-opacity="0.34" stroke="#34322c" stroke-width="1.3">
-          <path d="M182 420V294h92v126M274 420V240h118v180M392 420V322h84v98M476 420V208h132v212M608 420V278h72v142"/>
-        </g>
-        <g fill="#a6532d" opacity="0.56">
-          <rect x="206" y="318" width="12" height="12" rx="2"/><rect x="234" y="318" width="12" height="12" rx="2"/>
-          <rect x="298" y="270" width="12" height="12" rx="2"/><rect x="328" y="270" width="12" height="12" rx="2"/><rect x="358" y="270" width="12" height="12" rx="2"/>
-          <rect x="300" y="306" width="12" height="12" rx="2"/><rect x="330" y="306" width="12" height="12" rx="2"/><rect x="360" y="306" width="12" height="12" rx="2"/>
-          <rect x="500" y="236" width="14" height="14" rx="2"/><rect x="530" y="236" width="14" height="14" rx="2"/><rect x="560" y="236" width="14" height="14" rx="2"/>
-          <rect x="500" y="272" width="14" height="14" rx="2"/><rect x="530" y="272" width="14" height="14" rx="2"/><rect x="560" y="272" width="14" height="14" rx="2"/>
-        </g>
-        <g fill="#4f756a" opacity="0.8">
-          <rect x="410" y="350" width="10" height="10" rx="2"/><rect x="436" y="350" width="10" height="10" rx="2"/>
-          <rect x="630" y="306" width="10" height="10" rx="2"/><rect x="654" y="306" width="10" height="10" rx="2"/>
-        </g>
-        <path d="M274 240v-42h214" fill="none" stroke="#4f756a" stroke-width="2" stroke-linecap="round"/>
-        <circle cx="488" cy="198" r="6" fill="#4f756a"/>
-        <g fill="none" stroke="#4f756a" stroke-width="2" opacity="0.55">
-          <path d="M474 184a26 26 0 0 1 0-34M502 184a26 26 0 0 0 0-34"/>
-        </g>
-        <path d="M164 438h472" stroke="#34322c" stroke-width="1.5" stroke-linecap="round"/>
-        <path d="M238 462h324" stroke="#a6532d" stroke-width="1.5" stroke-linecap="round" opacity="0.55"/>
-        </g>
-  <rect x="88" y="80" width="624" height="440" rx="30" fill="none" stroke="#ffffff" stroke-opacity="0.4"/>
+  <path d="M120 398h560" stroke="#7c8698" stroke-width="1.6" stroke-linecap="round"/>
+
+  <g stroke="#7c8698" stroke-width="1.4">
+    <rect x="150" y="268" width="92" height="130" rx="6"/>
+    <rect x="262" y="206" width="104" height="192" rx="6"/>
+    <rect x="386" y="150" width="112" height="248" rx="6"/>
+    <rect x="518" y="240" width="98" height="158" rx="6"/>
+    <rect x="636" y="300" width="64" height="98" rx="6"/>
+  </g>
+
+  <rect x="386" y="150" width="112" height="248" rx="6" fill="#4f6ef7" fill-opacity=".1"/>
+  <rect x="386" y="150" width="112" height="248" rx="6" stroke="#4f6ef7" stroke-width="1.6"/>
+
+  <g fill="#7c8698" opacity=".55">
+    <rect x="170" y="290" width="14" height="10" rx="2"/>
+    <rect x="194" y="290" width="14" height="10" rx="2"/>
+    <rect x="170" y="314" width="14" height="10" rx="2"/>
+    <rect x="194" y="314" width="14" height="10" rx="2"/>
+    <rect x="282" y="230" width="16" height="12" rx="2"/>
+    <rect x="310" y="230" width="16" height="12" rx="2"/>
+    <rect x="282" y="258" width="16" height="12" rx="2"/>
+    <rect x="310" y="258" width="16" height="12" rx="2"/>
+    <rect x="538" y="264" width="14" height="10" rx="2"/>
+    <rect x="562" y="264" width="14" height="10" rx="2"/>
+    <rect x="538" y="288" width="14" height="10" rx="2"/>
+    <rect x="562" y="288" width="14" height="10" rx="2"/>
+    <rect x="654" y="322" width="12" height="9" rx="2"/>
+    <rect x="674" y="322" width="12" height="9" rx="2"/>
+  </g>
+
+  <g fill="#4f6ef7" opacity=".8">
+    <rect x="406" y="176" width="18" height="13" rx="2"/>
+    <rect x="436" y="176" width="18" height="13" rx="2"/>
+    <rect x="466" y="176" width="18" height="13" rx="2"/>
+    <rect x="406" y="206" width="18" height="13" rx="2"/>
+    <rect x="436" y="206" width="18" height="13" rx="2"/>
+    <rect x="466" y="206" width="18" height="13" rx="2"/>
+    <rect x="406" y="236" width="18" height="13" rx="2"/>
+    <rect x="466" y="236" width="18" height="13" rx="2"/>
+  </g>
+
+  <path d="M196 268v-34c0-8 6-14 14-14h200" stroke="#4f6ef7" stroke-width="1.4" stroke-dasharray="5 6"/>
+  <path d="M442 220v-26c0-8 6-14 14-14h122" stroke="#4f6ef7" stroke-width="1.4" stroke-dasharray="5 6"/>
+
+  <g fill="#4f6ef7">
+    <circle cx="210" cy="220" r="4"/>
+    <circle cx="442" cy="180" r="4"/>
+    <circle cx="578" cy="180" r="4"/>
+  </g>
+
+  <g stroke="#4f6ef7" stroke-width="1.2" opacity=".45">
+    <path d="M442 118v-22M442 84h96M538 84v34"/>
+  </g>
+  <circle cx="538" cy="122" r="3" fill="#4f6ef7" opacity=".7"/>
+
+  <g stroke="#a7aebc" stroke-width="1.1" opacity=".7">
+    <path d="M120 442h120M262 442h104M518 442h98"/>
+  </g>
 </svg>

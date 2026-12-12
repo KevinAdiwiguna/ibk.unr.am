@@ -16,7 +16,7 @@
 
         <x-slot:aside>
             <div style="padding:clamp(1.4rem,3vw,2.5rem);border:1px solid rgba(244,239,229,.18);background:var(--night-2)">
-                <p class="eyebrow" style="color:var(--accent-2)">Publication record</p>
+                <p class="eyebrow" style="color:var(--accent-on-dark)">Publication record</p>
                 <div class="stat-value" style="color:var(--paper);margin-top:1rem">{{ $publications->count() }}</div>
                 <p style="color:var(--paper-soft);font-size:.8rem;line-height:1.6;margin-top:.8rem">verified records across AI, computer vision, smart systems, education, tourism, and information systems.</p>
             </div>
@@ -68,16 +68,16 @@
     <section class="section section--night section--tight">
         <div class="frame split">
             <div>
-                <p class="eyebrow" style="color:var(--accent-2)">{{ $ctaSection?->eyebrow }}</p>
-                <h2 class="section-title" style="color:var(--paper)">{!! \App\Support\Text::heading($ctaSection?->heading) !!}</h2>
+                <p class="eyebrow">{{ $ctaSection?->eyebrow }}</p>
+                <h2 class="section-title">{!! \App\Support\Text::heading($ctaSection?->heading) !!}</h2>
             </div>
             <div>
-                <p class="section-copy" style="color:var(--paper-soft)">{{ $ctaSection?->body }}</p>
-                <div class="focus-grid focus-grid--two" style="margin-top:1.5rem;border-color:rgba(244,239,229,.16)">
+                <p class="section-copy">{{ $ctaSection?->body }}</p>
+                <div class="focus-grid focus-grid--two" style="margin-top:1.5rem">
                     @foreach ($socialLinks as $social)
-                        <a class="focus-card" href="{{ $social->url }}" target="_blank" rel="me noopener noreferrer" style="background:var(--night-2);border-color:rgba(244,239,229,.16)">
-                            <h3 style="color:var(--paper)">{{ $social->label }}</h3>
-                            <p style="color:var(--paper-soft)">{{ $social->handle }}</p>
+                        <a class="focus-card" href="{{ $social->url }}" target="_blank" rel="me noopener noreferrer" >
+                            <h3>{{ $social->label }}</h3>
+                            <p>{{ $social->handle }}</p>
                         </a>
                     @endforeach
                 </div>

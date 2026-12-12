@@ -42,11 +42,11 @@ class SiteData
                 'ogMedia' => $ogMedia,
                 'appearance' => [
                     'mode' => Setting::get('appearance.theme_mode', 'auto'),
-                    'accent_light' => Setting::get('appearance.accent_light', '#a94f22'),
+                    'accent_light' => Setting::get('appearance.accent_light', '#2455d6'),
                     'accent_dark' => Setting::get('appearance.accent_dark', '#df9865'),
-                    'background_light' => Setting::get('appearance.background_light', '#f1ece1'),
+                    'background_light' => Setting::get('appearance.background_light', '#f7f6f2'),
                     'background_dark' => Setting::get('appearance.background_dark', '#0b0d0b'),
-                    'display_font' => Setting::get('appearance.display_font', 'serif'),
+                    'display_font' => Setting::get('appearance.display_font', 'sans'),
                 ],
             ];
         });

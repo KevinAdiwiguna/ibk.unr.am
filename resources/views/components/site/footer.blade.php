@@ -1,7 +1,5 @@
 @php
     extract(\App\Support\SiteData::all());
-    $nameParts = preg_split('/\s+/', trim($profile->full_name ?: 'Ida Bagus Ketut Widiartha'));
-    $lastParts = array_splice($nameParts, -2);
     $explore = [
         ['label' => 'About', 'template' => 'about'],
         ['label' => 'Research', 'template' => 'research'],
@@ -15,44 +13,53 @@
 
 <footer class="site-footer">
     <div class="frame">
-        <p class="eyebrow" style="color:var(--accent-2)">Let's work together</p>
-        <h2 class="footer-name">
-            {{ implode(' ', $nameParts) }}<br>
-            <em>{{ implode(' ', $lastParts) }}</em>
-        </h2>
-
         <div class="footer-grid">
             <div>
-                <h2>Contact</h2>
+                <p class="footer-name">{{ $profile->full_name }}</p>
+                <p class="footer-about">
+                    {{ $profile->department }}<br>
+                    {{ $profile->affiliation }}
+                </p>
                 @if ($profile->email)
-                    <a href="mailto:{{ $profile->email }}" style="font-family:var(--font-display);font-size:1.5rem;color:var(--paper)">{{ $profile->email }}</a>
+                    <p class="footer-contact">
+                        <a class="footer-email" href="mailto:{{ $profile->email }}">{{ $profile->email }}</a>
+                    </p>
                 @endif
-                <a href="{{ $mapUrl }}" target="_blank" rel="noopener noreferrer">{{ $profile->location }}</a>
-                <span>{{ $profile->department }}</span>
+                <p class="footer-about">
+                    <a href="{{ $mapUrl }}" target="_blank" rel="noopener noreferrer">{{ $profile->location }}</a>
+                </p>
             </div>
 
-            <div>
-                <h2>Explore</h2>
-                @foreach ($explore as $link)
-                    @if ($navPages[$link['template']] ?? null)
-                        <a href="{{ route($link['template']) }}">{{ $link['label'] }}</a>
-                    @endif
-                @endforeach
-            </div>
+            <nav aria-label="Footer">
+                <p class="label-mono">Sections</p>
+                <ul class="footer-list">
+                    @foreach ($explore as $link)
+                        @if ($navPages[$link['template']] ?? null)
+                            <li><a href="{{ route($link['template']) }}">{{ $link['label'] }}</a></li>
+                        @endif
+                    @endforeach
+                </ul>
+            </nav>
 
             <div>
-                <h2>Academic profiles</h2>
-                @foreach ($socialLinks as $social)
-                    <a href="{{ $social->url }}" target="_blank" rel="me noopener noreferrer">{{ $social->label }}</a>
-                @endforeach
-            </div>
+                <p class="label-mono">Academic profiles</p>
+                <ul class="footer-list">
+                    @foreach ($socialLinks as $social)
+                        <li>
+                            <a href="{{ $social->url }}" target="_blank" rel="me noopener noreferrer">{{ $social->label }}</a>
+                        </li>
+                    @endforeach
+                </ul>
 
-            <div>
-                <h2>Based in</h2>
-                <span>Mataram, Lombok</span>
-                <span>West Nusa Tenggara</span>
-                <span>Indonesia</span>
-                <a href="https://kitacode.dev" target="_blank" rel="noopener noreferrer" style="margin-top:1rem;color:var(--accent-2)">Designed by {{ $creditLabel }}</a>
+                <p class="label-mono" style="margin-top:1.5rem">Based in</p>
+                <p class="footer-about">
+                    Mataram, Lombok<br>
+                    West Nusa Tenggara, Indonesia
+                </p>
+
+                <p class="footer-credit">
+                    <a href="https://kitacode.dev" target="_blank" rel="noopener noreferrer">Designed by {{ $creditLabel }}</a>
+                </p>
             </div>
         </div>
 
