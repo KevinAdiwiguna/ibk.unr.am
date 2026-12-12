@@ -1,0 +1,12 @@
+{
+  "skills": {
+    "laravel-specialist": {
+      "commit": "14dd6441ddd9f9931c961c42806c00509a8bf1b0",
+      "computedHash": "5bacc1bd283933bfac24370008404feacce6f376eb52512a45ac371cf7115559",
+      "skillPath": "plugin/skills/laravel-specialist/SKILL.md",
+      "source": "Jeffallan/claude-skills",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}
